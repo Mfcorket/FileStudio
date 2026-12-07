@@ -505,6 +505,9 @@ class AppState(
     /** 是否显示设置对话框。 */
     var showSettingsDialog: Boolean by mutableStateOf(false)
 
+    /** 是否显示「转换格式…」对话框。 */
+    var showConvertDialog: Boolean by mutableStateOf(false)
+
     /** 需要把焦点移到哪个输入框。 */
     var pendingFocus: SearchFocusTarget? by mutableStateOf(null)
 
@@ -571,6 +574,28 @@ class AppState(
         showDiffPanel = !showDiffPanel
         if (showDiffPanel) {
             refreshMatches()
+        }
+    }
+
+    /** 当前激活标签页的格式转换。 */
+    fun convertActive(targetFormat: String, outputPath: String): Boolean {
+        val tab = activeTab ?: return false
+        val engine = com.filestudio.convert.ConversionEngine(
+            com.filestudio.convert.ConversionRegistry.defaultRegistry()
+        )
+        return try {
+            val result = engine.convert(java.io.File(tab.path), targetFormat, java.io.File(outputPath))
+            status = "已转换到 $outputPath（${result.warnings.size} 条警告）"
+            error = null
+            true
+        } catch (e: com.filestudio.convert.ConversionException) {
+            error = e.message
+            status = "转换失败"
+            false
+        } catch (e: java.io.IOException) {
+            error = "IO 失败：${e.message}"
+            status = "转换失败"
+            false
         }
     }
 

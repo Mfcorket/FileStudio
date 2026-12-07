@@ -210,6 +210,11 @@ private fun MenuContent(
                 dispatcher.dispatch(ShortcutAction.TOGGLE_DIFF_PANEL)
             }
             HorizontalDivider()
+            Item(null, "转换格式…", enabled = tab != null) {
+                state.showConvertDialog = true
+                close()
+            }
+            HorizontalDivider()
             Item(null, "设置…") {
                 state.showSettingsDialog = true
                 close()

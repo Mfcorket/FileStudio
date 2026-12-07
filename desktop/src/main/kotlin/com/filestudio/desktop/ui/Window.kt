@@ -61,6 +61,9 @@ fun FileStudioApp(
     ) { padding ->
         ShortcutHandler(dispatcher = dispatcher) {
             SettingsDialog(state = state, onDismiss = { state.showSettingsDialog = false })
+            if (state.showConvertDialog) {
+                ConvertDialog(state = state, onDismiss = { state.showConvertDialog = false })
+            }
             AboutDialog(dispatcher)
             Column(Modifier.fillMaxSize().padding(padding)) {
                 if (state.showSearchPanel) {
