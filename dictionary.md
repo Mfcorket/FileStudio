@@ -181,3 +181,20 @@
 - **(内置)**：已有专用 Handler（`com.filestudio.plugin.handlers`）；其余文本类由 `TextFileHandler` 兜底
 - `MagicBytesDetector` 已能识别但尚无专用 Handler 的格式：7z、rar、parquet、exe、elf、ole
 - 其它格式的专用 Handler 将在 Phase 1/2 通过插件实现
+
+### 格式转换支持
+FileStudio 支持以下文本格式互转（通过 `ConversionEngine`）：
+
+| 从 \ 到 | JSON | YAML | TOML | Properties | CSV | INI |
+|---------|------|------|------|------------|-----|-----|
+| **JSON** | - | ✅ | ✅ | ⚠️ 扁平化 | ⚠️ 仅数组 | ⚠️ 扁平化 |
+| **YAML** | ✅ | - | ✅ | ⚠️ 扁平化 | ⚠️ 仅数组 | ⚠️ 扁平化 |
+| **TOML** | ✅ | ✅ | - | ⚠️ 扁平化 | ⚠️ 仅数组 | ⚠️ 扁平化 |
+| **Properties** | ✅ | ✅ | ✅ | - | ✅ 扁平 | ✅ 分组 |
+| **CSV** | ✅ | ✅ | ✅ | ✅ 扁平 | - | ✅ 分组 |
+| **INI** | ✅ | ✅ | ✅ | ✅ 扁平 | ✅ 扁平 | - |
+
+**说明**：
+- ✅ = 支持转换（可能产生警告）
+- ⚠️ = 支持但会产生信息损失警告（如嵌套结构扁平化）
+- 不支持图片/音视频/Office/PDF 等二进制格式转换
